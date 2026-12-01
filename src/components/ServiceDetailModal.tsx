@@ -1,5 +1,5 @@
-import React from 'react';
-import { X, CheckCircle2, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
 import type { Service } from '../data/studioData';
 import { DynamicIcon } from './DynamicIcon';
 
@@ -14,6 +14,12 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   onClose,
   onOpenInquiryForService
 }) => {
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
+
+  useEffect(() => {
+    setIsImageExpanded(false);
+  }, [service?.id]);
+
   if (!service) return null;
 
   return (
@@ -50,14 +56,41 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         {/* Body */}
         <div className="p-6 md:p-10 overflow-y-auto space-y-8">
           {service.image && (
-            <div className="rounded-2xl overflow-hidden h-64 md:h-80 w-full relative">
+            <div
+              className={`rounded-2xl overflow-hidden w-full relative transition-all duration-300 ${
+                isImageExpanded ? 'bg-[#181818] min-h-[320px]' : 'h-64 md:h-80'
+              }`}
+            >
               <img
                 src={service.image}
                 alt={service.title}
-                className="w-full h-full object-cover"
+                className={`w-full transition-all duration-300 ${
+                  isImageExpanded
+                    ? 'h-auto max-h-[75vh] object-contain mx-auto'
+                    : 'h-full object-cover'
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              <div className="absolute bottom-6 left-6 text-white flex items-center space-x-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
+              <button
+                type="button"
+                onClick={() => setIsImageExpanded((prev) => !prev)}
+                aria-label={isImageExpanded ? 'Shrink photo' : 'Resize photo to full view'}
+                title={isImageExpanded ? 'Compact View' : 'Full Photo'}
+                className="absolute top-4 right-4 z-10 inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-black/60 hover:bg-[#1468a2] text-white border border-white/20 backdrop-blur-md text-xs font-medium transition-colors cursor-pointer shadow-md"
+              >
+                {isImageExpanded ? (
+                  <>
+                    <Minimize2 className="w-3.5 h-3.5" />
+                    <span>Compact</span>
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    <span>Full Photo</span>
+                  </>
+                )}
+              </button>
+              <div className="absolute bottom-6 left-6 text-white flex items-center space-x-2 pointer-events-none">
                 <DynamicIcon name={service.iconName} className="w-5 h-5 text-[#1468a2]" />
                 <span className="text-sm font-medium tracking-wide">Jain Signature Studio LLP Expertise</span>
               </div>
