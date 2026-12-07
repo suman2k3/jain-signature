@@ -1,15 +1,17 @@
+'use client';
+
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { JournalPage } from './pages/JournalPage';
-import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './views/HomePage';
+import { AboutPage } from './views/AboutPage';
+import { ServicesPage } from './views/ServicesPage';
+import { ProjectsPage } from './views/ProjectsPage';
+import { GalleryPage } from './views/GalleryPage';
+import { JournalPage } from './views/JournalPage';
+import { ContactPage } from './views/ContactPage';
 
 import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
