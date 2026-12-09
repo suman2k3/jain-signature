@@ -17,6 +17,7 @@ import { ServiceCard } from '../components/ServiceCard';
 import { ProjectCard } from '../components/ProjectCard';
 import { GoogleReviewsSlider } from '../components/GoogleReviewsSlider';
 import { ClientVideoTestimonial } from '../components/ClientVideoTestimonial';
+import { FoundersDeskCard } from '../components/FoundersDeskCard';
 
 interface HomePageProps {
   setActivePage: (page: string) => void;
@@ -331,6 +332,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               })}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ================= FOUNDER'S DESK SECTION ================= */}
+      <section className="py-20 md:py-24 bg-[#F5F2EC] border-b border-[#E2DACD]/60">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <FoundersDeskCard onPhilosophyClick={() => setActivePage('about')} />
         </div>
       </section>
 

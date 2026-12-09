@@ -2,6 +2,7 @@ import React from 'react';
 import { Compass, ShieldCheck, Feather, Award, Building2, Trophy } from 'lucide-react';
 import { BRAND_INFO, TEAM_MEMBERS } from '../data/studioData';
 import { SectionHeading } from '../components/SectionHeading';
+import { FoundersDeskCard } from '../components/FoundersDeskCard';
 
 interface AboutPageProps {
   onOpenInquiry: () => void;
@@ -200,6 +201,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
             <span>→</span>
           </button>
         </div>
+      </section>
+
+      {/* FROM THE FOUNDER'S DESK SECTION */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-4">
+        <FoundersDeskCard
+          onPhilosophyClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        />
       </section>
     </div>
   );

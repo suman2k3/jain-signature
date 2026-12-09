@@ -30,7 +30,7 @@ const jsonLd = {
   name: 'Jain Signature Studio LLP',
   image: 'https://jainstudio.co.in/logo.svg',
   url: 'https://jainstudio.co.in',
-  telephone: '+91 9643431551',
+  telephone: '+91 96434 31551',
   email: 'info@jainstudio.co.in',
   address: {
     '@type': 'PostalAddress',

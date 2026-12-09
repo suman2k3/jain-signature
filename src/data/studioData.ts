@@ -59,7 +59,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "gourav-jain",
     name: "Gourav Jain",
-    role: "Interior Designer, Lead Architect, Director",
+    role: "Founder and Managing Director",
     image: "/team-1.jpg"
   },
   {
@@ -83,7 +83,7 @@ export const BRAND_INFO = {
   subtitle: "Bespoke interiors crafted with architectural precision, timeless aesthetics and an uncompromising attention to detail.",
   introHeadline: "Designed for the way you live.",
   introText: "At Jain Signature Studio LLP, we believe exceptional interiors are not simply designed — they are thoughtfully composed. From the first sketch to the final detail, we create spaces that reflect individuality, functionality and timeless luxury.",
-  phone: "+91 9643431551",
+  phone: "+91 96434 31551",
   rawPhone: "919643431551",
   whatsapp: "919643431551",
   whatsappLink: "https://api.whatsapp.com/send/?phone=919643431551&text&type=phone_number&app_absent=0",
